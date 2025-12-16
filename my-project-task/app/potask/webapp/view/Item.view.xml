@@ -1,0 +1,27 @@
+<mvc:View
+  controllerName="com.demo.po.controller.Item"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+<Page title="PO Items">
+  <content>
+    <Table items="{Items}">
+      <columns>
+        <Column><Text text="Material"/></Column>
+        <Column><Text text="Qty"/></Column>
+        <Column><Text text="Price"/></Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{material}"/>
+            <Text text="{quantity}"/>
+            <Text text="{price}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </content>
+</Page>
+</mvc:View>

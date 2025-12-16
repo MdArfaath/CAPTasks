@@ -1,0 +1,92 @@
+<!-- <mvc:View controllerName="pobasic.potask.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View> -->
+
+
+<mvc:View
+  controllerName="pobasic.potask.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:form="sap.ui.layout.form">
+
+<Page title="Purchase Orders">
+
+  <headerContent>
+    <Button text="Create" press=".onCreate"/>
+    <Button text="Delete" press=".onDelete"/>
+  </headerContent>
+
+  <content>
+
+    <!-- ================= TABLE (MASTER) ================= -->
+    <Table
+      id="poTable"
+      items="{/PoHeaders}"
+      mode="SingleSelectMaster">
+
+      <columns>
+        <Column><Text text="PO Number"/></Column>
+        <Column><Text text="Vendor"/></Column>
+        <Column><Text text="Status"/></Column>
+      </columns>
+
+      <items>
+        <ColumnListItem press=".onHeaderPress">
+          <cells>
+            <Text text="{poNumber}"/>
+            <Text text="{vendor}"/>
+            <Text text="{status}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+
+    </Table>
+
+    <!-- ================= DETAIL CARD ================= -->
+    <Panel
+      headerText="PO Details"
+      expandable="true"
+      expanded="true">
+
+      <form:SimpleForm editable="{viewModel>/editMode}">
+
+        <Label text="PO Number"/>
+        <Input value="{poNumber}"/>
+
+        <Label text="Vendor"/>
+        <Input value="{vendor}"/>
+
+        <Label text="Status"/>
+        <Input value="{status}" editable="false"/>
+
+        <Label text="Total Amount"/>
+        <Input value="{totalAmt}"/>
+
+      </form:SimpleForm>
+
+      <HBox>
+        <Button
+          text="Edit"
+          press=".onEdit"
+          enabled="{= !${viewModel>/editMode} }"/>
+
+        <Button
+          text="Save"
+          press=".onSave"
+          enabled="{viewModel>/editMode}"/>
+
+        <Button
+          text="Cancel"
+          press=".onCancel"
+          enabled="{viewModel>/editMode}"/>
+      </HBox>
+
+    </Panel>
+
+  </content>
+
+</Page>
+</mvc:View>

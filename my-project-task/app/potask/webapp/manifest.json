@@ -1,0 +1,125 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "pobasic.potask",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.0",
+      "toolsId": "b2027573-c646-43cc-92df-65c6ec41a24c"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/po/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "pobasic.potask.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "pobasic.potask.view",
+        "async": true,
+        "viewPath": "pobasic.potask.view"
+      },
+      "routes": [
+        {
+      "name": "Header",
+      "pattern": "",
+      "target": "Header"
+    },
+        {
+      "name": "Item",
+      "pattern": "items/{id}",
+      "target": "Item"
+    }
+      ],
+      "targets": {
+        "Header": {
+          "viewName": "View1",
+          "viewLevel": 1
+        },
+        "Item": {
+      "viewName": "Item",
+      "viewLevel": 2
+    }
+      }
+    },
+    "rootView": {
+      "viewName": "pobasic.potask.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
